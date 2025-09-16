@@ -4,65 +4,24 @@
   --accent: #32ff7e;
 }
 
-/* base */
-html, body {
+html,
+body {
   height: 100%;
 }
 
 body {
   display: grid;
   place-items: center;
+  overflow: hidden;
   font: 400 100%/1 'Kanit', sans-serif;
   background-color: var(--background);
-  background-image:
-    linear-gradient(121.28deg, #0E5432 0%, #D6AD96 100%),
-    linear-gradient(121.28deg, #FF0000 0%, #FFBABA 100%),
-    linear-gradient(140.54deg, #7000FF 0%, #0015D1 72.37%),
-    linear-gradient(307.43deg, #FFE927 0%, #00114D 100%),
-    radial-gradient(107% 142.8% at 15.71% 104.5%, #FFFFFF 0%, #A7AA00 100%);
-  background-blend-mode: overlay, overlay, difference, difference, difference, normal;
-}
-
-/* menu con nesting nativo */
-.menu {
-  text-align: center;
-
-  &.__item {
-    color: var(--text);
-    font-size: 1.5rem;
-
-    & + & {
-      margin-top: 50px;
-    }
-  }
-
-  &.__link {
-    display: inline-flex;
-    color: currentColor;
-    position: relative;
-    background-color: #fff;
-    text-decoration: none;
-    padding: 8px 50px;
-    border-radius: 5px;
-    gap: 8px;
-    user-select: none;
-    transition: transform .3s;
-
-    &::after {
-      content: "→";
-      display: inline-block;
-      transition: transform .3s;
-      transform: translate(0, 1px);
-    }
-
-    &:hover {
-      transform: scale(1.05);
-
-      &::after {
-        transform: translate(3px, 1px);
-      }
-    }
-  }
+  background-image: linear-gradient(121.28deg, #0e5432 0%, #d6ad96 100%),
+    linear-gradient(121.28deg, #ff0000 0%, #ffbaba 100%),
+    linear-gradient(140.54deg, #7000ff 0%, #0015d1 72.37%),
+    linear-gradient(307.43deg, #ffe927 0%, #00114d 100%),
+    radial-gradient(107% 142.8% at 15.71% 104.5%, #ffffff 0%, #a7aa00 100%);
+  background-blend-mode: overlay, overlay, difference, difference, difference,
+    normal;
 }
 
 /* light */
