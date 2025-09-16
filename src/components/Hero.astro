@@ -1,0 +1,137 @@
+<svg
+  width='100%'
+  height='100%'
+  viewBox='-100 -100 200 200'
+  xmlns='http://www.w3.org/2000/svg'
+  xml:space='preserve'
+  class='light'
+>
+  <defs>
+    <filter id='glow'>
+      <fegaussianblur class='blur' result='blur' stddeviation='5.5'
+      ></fegaussianblur>
+      <femerge>
+        <femergenode in='blur'></femergenode>
+        <femergenode in='blur'></femergenode>
+        <femergenode in='SourceGraphic'></femergenode>
+      </femerge>
+    </filter>
+
+    <radialGradient id='gradient'>
+      <stop offset='0%' stop-color='#C4E538'></stop>
+      <stop offset='100%' stop-color='transparent'></stop>
+    </radialGradient>
+  </defs>
+  <circle class='light__point' r='100' cx='0' cy='0'></circle>
+</svg>
+
+<ul class='menu'>
+  <li class='menu__item'>
+    <a href='#' class='menu__link'> Blueberries </a>
+  </li>
+  <li class='menu__item'>
+    <a href='#' class='menu__link'> Strawberries </a>
+  </li>
+  <li class='menu__item'>
+    <a href='#' class='menu__link'> Inner turmoil </a>
+  </li>
+</ul>
+
+<script>
+  import gsap from 'gsap'
+  (function () {
+    const element = document.querySelector('.light');
+    const circle = document.querySelector('.light circle');
+    const links = document.querySelectorAll('.menu__link');
+    let mouse = {
+      x: 0,
+      y: 0
+    };
+    let screen = {
+      w: window.innerWidth,
+      h: window.innerHeight
+    };
+    let dot = {
+      w: element.getBBox().width,
+      h: element.getBBox().height
+    };
+    let mouseStored = Object.assign({}, mouse);
+
+    gsap.set(element, { transformOrigin: '50% 50%', scale: 0 });
+
+    // "load in" the element
+    gsap.to(element, {
+      duration: 0.35,
+      delay: 0.35,
+      scale: 1,
+      opacity: 1,
+      ease: 'Power3.easeInOut'
+    });
+
+    window.addEventListener('mousemove', function (e) {
+      setMouseCoords(e);
+    });
+    window.addEventListener('resize', function (e) {
+      updateVariables(e);
+    });
+
+    // Set up additional effects for when links are hovered
+    links.forEach(link => {
+      link.addEventListener('mouseenter', e => {
+        gsap.to(element, {
+          duration: 0.45,
+          scale: 3,
+          ease: 'Power2.easeOut'
+        });
+      });
+
+      link.addEventListener('mouseleave', e => {
+        gsap.to(element, {
+          duration: 0.3,
+          scale: 1,
+          delay: 0.2,
+          ease: 'Power2.easeIn'
+        });
+      });
+    });
+
+    // And use the ticker to update the rotation accordingly
+    gsap.ticker.add(animateElement);
+
+    function updateVariables(event) {
+      screen = {
+        w: window.innerWidth,
+        h: window.innerHeight
+      };
+      dot = {
+        w: element.getBBox().width,
+        h: element.getBBox().height
+      };
+    }
+
+    function setMouseCoords(event) {
+      mouse.x = event.clientX;
+      mouse.y = event.clientY;
+    }
+
+    function animateElement() {
+      if (mouseStored.x === mouse.x && mouseStored.y === mouse.y) return;
+
+      // Calculate the positions within the SVG
+      let x = mouse.x - dot.w / 2;
+      let y = mouse.y - dot.h / 2;
+
+      gsap.to(element, {
+        x: x,
+        y: y,
+        ease: 'Power3.easeOut',
+        duration: 1.5,
+        delay: 0
+      });
+
+      // Store the mouse position for the next tick
+      mouseStored.x = mouse.x;
+      mouseStored.y = mouse.y;
+    }
+  })();
+</script>
